@@ -193,7 +193,8 @@ async function renderTracker() {
       <div class="stat"><b>${applied.filter((a) => ["offer", "accepted"].includes(a.stage)).length}</b><span>offers</span></div>
     </div>
     <div class="toolbar"><select id="t-filter"><option value="open">Open</option><option value="closed">Closed</option><option value="all">All</option></select>
-      <span class="spacer"></span><button class="primary" id="add">+ Add application</button></div>
+      <span class="spacer"></span><label class="btn" style="margin:0;color:var(--ink)">Import CSV<input type="file" id="csv" accept=".csv,text/csv" hidden></label>
+      <button class="primary" id="add">+ Add application</button></div>
     <table class="list"><thead><tr><th>Role</th><th>Stage</th><th>Applied</th><th>Last activity</th><th>Fit</th><th>CV</th></tr></thead><tbody id="rows"></tbody></table>`;
 
   const draw = () => {
@@ -209,6 +210,38 @@ async function renderTracker() {
   $("#t-filter").onchange = draw; draw();
   $("#rows").onclick = (e) => { const tr = e.target.closest("tr[data-id]"); if (tr) editApplication(apps.find((a) => a.id === tr.dataset.id), renderTracker); };
   $("#add").onclick = () => editApplication(null, renderTracker);
+  $("#csv").onchange = async (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    const rows = parseCSV(await file.text());
+    const key = (a) => [a.company, a.title, a.applied_at].map((x) => String(x || "").toLowerCase().trim()).join("|");
+    const have = new Set(apps.map(key));
+    const fresh = rows.filter((r) => r.company && STAGES.includes(r.stage || "applied") && !have.has(key(r))).map((r) => ({
+      company: r.company, title: r.title || "(role not named)", stage: r.stage || "applied",
+      rejected_at_stage: r.rejected_at_stage || null, applied_at: r.applied_at || null,
+      last_activity_at: r.last_activity_at ? new Date(r.last_activity_at).toISOString() : new Date().toISOString(),
+      url: r.url || r.gmail_link || null, notes: r.notes || null, cv_version: r.cv_version || null,
+    }));
+    if (!fresh.length) return toast("Nothing new to import");
+    fail((await sb.from("applications").insert(fresh)).error);
+    toast(`Imported ${fresh.length} application${fresh.length > 1 ? "s" : ""}${rows.length > fresh.length ? ` (${rows.length - fresh.length} already there)` : ""}`);
+    renderTracker();
+  };
+}
+
+// Small RFC-4180 CSV parser: quoted fields, escaped quotes, commas and newlines inside quotes.
+export function parseCSV(text) {
+  const rows = []; let row = [], field = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; } else field += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(field); rows.push(row); row = []; field = ""; }
+    else field += c;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  const [head, ...body] = rows.filter((r) => r.some((x) => x !== ""));
+  return body.map((r) => Object.fromEntries(head.map((h, i) => [h.trim(), (r[i] ?? "").trim()])));
 }
 
 async function editApplication(a, done) {
