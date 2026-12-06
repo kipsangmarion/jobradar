@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "skills": [
+    {"id": "python",               "name": "Python",                              "category": "Programming"},
+    {"id": "sql",                  "name": "SQL",                                 "category": "Programming"},
+    {"id": "backend_apis",         "name": "Backend & APIs (Django, FastAPI…)",   "category": "Programming"},
+    {"id": "software_eng",         "name": "Software engineering practice",       "category": "Programming"},
+    {"id": "statistics",           "name": "Statistics & probability",            "category": "ML foundations"},
+    {"id": "classical_ml",         "name": "Classical ML (scikit-learn, GBMs)",   "category": "ML foundations"},
+    {"id": "deep_learning",        "name": "Deep learning fundamentals",          "category": "ML foundations"},
+    {"id": "pytorch",              "name": "PyTorch",                             "category": "ML foundations"},
+    {"id": "tensorflow",           "name": "TensorFlow / Keras / JAX",            "category": "ML foundations"},
+    {"id": "nlp",                  "name": "NLP",                                 "category": "Specialties"},
+    {"id": "llm_apps",             "name": "LLM applications (RAG, agents, evals)","category": "Specialties"},
+    {"id": "llm_finetuning",       "name": "LLM fine-tuning & alignment",         "category": "Specialties"},
+    {"id": "computer_vision",      "name": "Computer vision",                     "category": "Specialties"},
+    {"id": "multimodal",           "name": "Multimodal / VLMs",                   "category": "Specialties"},
+    {"id": "rl",                   "name": "Reinforcement learning",              "category": "Specialties"},
+    {"id": "gnn",                  "name": "Graph ML / GNNs",                     "category": "Specialties"},
+    {"id": "time_series",          "name": "Time series & forecasting",           "category": "Specialties"},
+    {"id": "recsys",               "name": "Recommender systems",                 "category": "Specialties"},
+    {"id": "geospatial",           "name": "Geospatial analysis",                 "category": "Specialties"},
+    {"id": "mlops",                "name": "MLOps (deploy, monitor, CI/CD)",      "category": "Infrastructure"},
+    {"id": "docker",               "name": "Docker",                              "category": "Infrastructure"},
+    {"id": "kubernetes",           "name": "Kubernetes",                          "category": "Infrastructure"},
+    {"id": "cloud",                "name": "Cloud (AWS / GCP / Azure)",           "category": "Infrastructure"},
+    {"id": "data_engineering",     "name": "Data engineering (Spark, Kafka, Airflow)","category": "Infrastructure"},
+    {"id": "distributed_training", "name": "Distributed training & GPUs",         "category": "Infrastructure"},
+    {"id": "experimentation",      "name": "Experimentation & A/B testing",       "category": "Research"},
+    {"id": "research_methods",     "name": "Research methods & writing",          "category": "Research"}
+  ]
+}

@@ -1,0 +1,24 @@
+[
+ {
+  "id": "lev-1",
+  "text": "AI Engineer",
+  "categories": {
+   "location": "London",
+   "allLocations": [
+    "London"
+   ],
+   "commitment": "Full-time",
+   "team": "ML"
+  },
+  "hostedUrl": "https://example.com/lever/1",
+  "createdAt": 1764400000000,
+  "workplaceType": "hybrid",
+  "descriptionPlain": "Ship LLM features with RAG and evals. Python, SQL, Docker. We offer visa sponsorship and relocation support.",
+  "lists": [
+   {
+    "text": "Bonus",
+    "content": "<li>Kubernetes</li>"
+   }
+  ]
+ }
+]

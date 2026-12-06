@@ -1,0 +1,34 @@
+{
+ "jobs": [
+  {
+   "id": 101,
+   "title": "Machine Learning Engineer, Health AI",
+   "location": {
+    "name": "Remote - EMEA"
+   },
+   "absolute_url": "https://example.com/gh/101",
+   "updated_at": "2026-11-28T10:00:00Z",
+   "content": "&lt;p&gt;Build clinical NLP models.&lt;/p&gt;&lt;h3&gt;Requirements&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Strong Python and PyTorch&lt;/li&gt;&lt;li&gt;Experience fine-tuning LLMs (LoRA, DPO)&lt;/li&gt;&lt;li&gt;3+ years experience&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Nice to have&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Kubernetes&lt;/li&gt;&lt;li&gt;Healthcare data experience&lt;/li&gt;&lt;/ul&gt;"
+  },
+  {
+   "id": 102,
+   "title": "Account Executive",
+   "location": {
+    "name": "New York"
+   },
+   "absolute_url": "https://example.com/gh/102",
+   "updated_at": "2026-11-28T10:00:00Z",
+   "content": "&lt;p&gt;Sell things.&lt;/p&gt;"
+  },
+  {
+   "id": 103,
+   "title": "Senior Research Engineer",
+   "location": {
+    "name": "Remote - US only"
+   },
+   "absolute_url": "https://example.com/gh/103",
+   "updated_at": "2026-11-28T10:00:00Z",
+   "content": "&lt;p&gt;PyTorch, distributed training. Must be authorized to work in the US; we do not sponsor visas.&lt;/p&gt;"
+  }
+ ]
+}

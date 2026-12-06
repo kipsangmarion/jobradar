@@ -1,0 +1,25 @@
+{
+ "apiVersion": "1",
+ "jobs": [
+  {
+   "id": "ash-1",
+   "title": "Applied Scientist (Contract)",
+   "location": "Remote",
+   "isRemote": true,
+   "workplaceType": "Remote",
+   "employmentType": "Contract",
+   "jobUrl": "https://example.com/ashby/1",
+   "publishedAt": "2026-11-27T09:00:00Z",
+   "isListed": true,
+   "descriptionPlain": "Work from anywhere in the world. Reinforcement learning and statistics. Python required."
+  },
+  {
+   "id": "ash-2",
+   "title": "Hidden role",
+   "location": "Remote",
+   "jobUrl": "https://example.com/ashby/2",
+   "isListed": false,
+   "descriptionPlain": "x"
+  }
+ ]
+}

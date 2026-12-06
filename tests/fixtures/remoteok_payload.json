@@ -1,0 +1,23 @@
+[
+ {
+  "legal": "notice"
+ },
+ {
+  "id": "ro-9",
+  "position": "Machine Learning Engineer",
+  "company": "Acme Health",
+  "location": "Africa",
+  "url": "https://remoteok.com/ro-9",
+  "description": "<p>PyTorch, MLOps, Docker. Health data.</p>",
+  "date": "2026-11-29T00:00:00Z"
+ },
+ {
+  "id": "ro-10",
+  "position": "ML Engineer",
+  "company": "acme  health",
+  "location": "Africa",
+  "url": "https://remoteok.com/ro-10",
+  "description": "dup",
+  "date": "2026-11-29T00:00:00Z"
+ }
+]

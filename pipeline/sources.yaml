@@ -1,0 +1,52 @@
+# Where JobRadar looks for jobs. Edit freely: add companies you'd want to work for.
+#
+# The board name is the last part of the company's careers URL:
+#   job-boards.greenhouse.io/anthropic  -> greenhouse: anthropic
+#   jobs.lever.co/mistral               -> lever: mistral
+#   jobs.ashbyhq.com/openai             -> ashby: openai
+#
+# A wrong board name is logged and skipped, never fatal. Check the whole list with:
+#   python -m pipeline.check_boards
+
+boards:
+  greenhouse:
+    - {board: anthropic, name: Anthropic}
+    - {board: deepmind, name: Google DeepMind}
+    - {board: scaleai, name: Scale AI}
+    - {board: databricks, name: Databricks}
+    - {board: stripe, name: Stripe}
+    - {board: cloudflare, name: Cloudflare}
+    - {board: gitlab, name: GitLab}
+    - {board: andela, name: Andela}
+    - {board: twilio, name: Twilio}
+  lever:
+    - {board: mistral, name: Mistral AI}
+    - {board: palantir, name: Palantir}
+  ashby:
+    - {board: openai, name: OpenAI}
+    - {board: cohere, name: Cohere}
+    - {board: elevenlabs, name: ElevenLabs}
+    - {board: deepgram, name: Deepgram}
+
+feeds:
+  remoteok: true          # credit "via Remote OK" and link back (their terms); the site does this
+  remotive: false         # Remotive's terms forbid showing its jobs behind a sign-up, so it's off by default
+  remotive_categories: [software-dev, data]
+
+# Only jobs whose title matches one of these (or any user's target titles) get classified and scored.
+# This keeps LLM costs down: most listings are irrelevant sales/legal/etc. roles.
+title_keywords:
+  - machine learning
+  - ml engineer
+  - mle
+  - ai engineer
+  - applied scientist
+  - research engineer
+  - research scientist
+  - data scientist
+  - deep learning
+  - llm
+  - nlp
+  - computer vision
+  - mlops
+  - ai/ml
