@@ -11,16 +11,13 @@
 boards:
   greenhouse:
     - {board: anthropic, name: Anthropic}
-    - {board: deepmind, name: Google DeepMind}
     - {board: scaleai, name: Scale AI}
     - {board: databricks, name: Databricks}
     - {board: stripe, name: Stripe}
     - {board: cloudflare, name: Cloudflare}
     - {board: gitlab, name: GitLab}
-    - {board: andela, name: Andela}
     - {board: twilio, name: Twilio}
   lever:
-    - {board: mistral, name: Mistral AI}
     - {board: palantir, name: Palantir}
   ashby:
     - {board: openai, name: OpenAI}
